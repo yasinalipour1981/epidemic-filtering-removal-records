@@ -4,8 +4,7 @@ from lab import *
 st = Store('daily'); p = SETS['daily']; N = p['S0']+p['I0']; TR = np.array([p['a'], p['g'], p['b'], p['s1'], p['s2']])
 SB0 = .7; K0 = 14                                # prior sd of log beta; first day of the daily estimation
 def known():
-    M = 1000; X = data(p, M, 9000); m0, M0, P0 = prior(p, M); out = filters(p, X, m0, M0, P0, members=500); r = {nm: scores(nm, o, X, p) for nm, o in out.items()}; A, B = fits(X, p); J = X[0][:, 1:]
-    for nm, T in (('terminal', A), ('monotone', B)): e = np.mean((T-J)**2, 1); r[nm] = dict(smoother=dict(rmse=float(np.sqrt(e.mean())), se=float(e.std()/np.sqrt(M)/(2*np.sqrt(e.mean())))))
+    M = 1000; X = data(p, M, 9000); m0, M0, P0 = prior(p, M); out = filters(p, X, m0, M0, P0, members=500); r = {nm: scores(nm, o, X, p) for nm, o in out.items()}; r.update(fit_scores(X, p, M0, P0))
     o = out['reduced']; r['checks'] = dict(rejected_nodes=float(o[:, 6].sum()/(M*p['n'])), steps_with_rejection=float(np.mean(o[:, 6, :-1] > 0)), inverse_fallback=int(o[:, 7].sum()), unfinished=int(np.sum(o[:, 5, 1:].min(1) <= 0))); return r
 
 NAMES = ('reference, LS', 'reference, ML', 'record_ekf', 'record_ekf_20', 'ensemble', 'reduced')
@@ -73,7 +72,7 @@ def timing():
     return r
 def limits():
     from bound import bound
-    n = p['n']; f = lambda s: float(np.sqrt(np.mean(np.square(s)))); K = range(3, n+1, 3); return dict(filter=f([bound(p, k, k, 50000, 8) for k in K]), smoother=f([bound(p, k, n, 50000, 8) for k in K]))
+    n = p['n']; f = lambda s: float(np.sqrt(np.mean(np.square(s)))); K = range(3, n+1, 3); return dict(forecast=f([bound(p, k, k-1, 50000, 8) for k in K]), filter=f([bound(p, k, k, 50000, 8) for k in K]), smoother=f([bound(p, k, n, 50000, 8) for k in K]))
 JOBS = {'bound': limits, 'known': known, 'whole': whole, 'online': online, 'time_ms': timing}
 if __name__ == '__main__':
     for k in sys.argv[1:] or JOBS:

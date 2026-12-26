@@ -64,6 +64,18 @@ def fits(X, p, known=True):
     if known: pmap(lambda i: terminal_fit(y[i], R[i], D[i], N, b, p['dt'], T[i]), M)
     return T[:, 1:], np.array([increasing_fit((y[i]+R[i]+D[i])[1:]) for i in range(M)])-(R+D)[:, 1:]
 
+def plain_ahead(I, P, c, b, a, v, dt):
+    """One step of the model without noise from the estimate I with the variance P; the variance of the noise of the step is added."""
+    S = c-I; Sm = S*np.exp(-b*I*(1+(b*S-a)*dt/4)*dt/2); return I*np.exp((b*Sm-a)*dt), (1+(b*(c-2*I)-a)*dt)**2*P+v*I*I*dt
+
+def fit_scores(X, p, M0, P0):
+    """Forecast, filter, and smoother of the two estimates of Theorem 3, constants known.  Filter: last value of the fit to the data up to this time; at t_0, the mean of the starting law.  Isotonic regression has no intervals."""
+    I, S, R, D, y = X; M, n1 = I.shape; N = p['S0']+p['I0']; b = np.full(n1-1, p['b']); J = I[:, 1:]; c = N-R-D; k = (c[:, :-1], p['b'], p['a']+p['g'], p['s1']**2+p['s2']**2, p['dt']); o = np.zeros((M, 4, n1))
+    pmap(lambda i: terminal_laws(y[i], R[i], D[i], N, b, p['rho'], p['dt'], M0[i], P0[i], o[i]), M); Z = (R+D)[:, 1:]; z = y[:, 1:]+Z; last = np.array([increasing_last(u) for u in z])-Z
+    def point(A): e = np.mean((A-J)**2, 1); q = np.sqrt(e.mean()); return dict(rmse=float(q), se=float(e.std()/np.sqrt(M)/(2*q)))
+    return {'terminal': {l: score(J, *law(m, V, False)) for l, (m, V) in (('forecast', plain_ahead(o[:, 0, :-1], o[:, 1, :-1], *k)), ('filter', (o[:, 0, 1:], o[:, 1, 1:])), ('smoother', (o[:, 2, 1:], o[:, 3, 1:])))},
+            'monotone': {'forecast': point(plain_ahead(np.column_stack([M0, last[:, :-1]]), 0., *k)[0]), 'filter': point(last), 'smoother': point(np.array([increasing_fit(u) for u in z])-Z)}}
+
 def prior(p, M, seed=3):
     m0 = np.log(p['I0'])+CV*np.random.default_rng(seed).normal(size=M); M0 = np.exp(m0+CV*CV/2); return m0, M0, M0**2*(np.exp(CV*CV)-1)
 

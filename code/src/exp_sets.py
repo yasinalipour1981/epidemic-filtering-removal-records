@@ -5,9 +5,8 @@ from lab import *
 from bound import bound
 LOW = 50000
 def block(name, euler):
-    p = SETS[name]; M = 3000; X = data(p, M, 1000, 1 if euler else 50); m0, M0, P0 = prior(p, M); out = filters(p, X, m0, M0, P0, euler=euler, inner_var=not euler); J = X[0][:, 1:]
-    r = {nm: scores(nm, o, X, p) for nm, o in out.items()}; rm = lambda A: dict(smoother=dict(rmse=float(np.sqrt(np.mean((A-J)**2))), se=float(np.mean((A-J)**2, 1).std()/np.sqrt(M)/(2*np.sqrt(np.mean((A-J)**2))))))
-    A, B = fits(X, p); r['terminal'], r['monotone'] = rm(A), rm(B); o = out['reduced']
+    p = SETS[name]; M = 3000; X = data(p, M, 1000, 1 if euler else 50); m0, M0, P0 = prior(p, M); out = filters(p, X, m0, M0, P0, euler=euler, inner_var=not euler)
+    r = {nm: scores(nm, o, X, p) for nm, o in out.items()}; r.update(fit_scores(X, p, M0, P0)); o = out['reduced']
     r['checks'] = dict(rejected_nodes=float(o[:, 6].sum()/(M*p['n'])), steps_with_rejection=float(np.mean(o[:, 6, :-1] > 0)), inverse_fallback=int(o[:, 7].sum()), unfinished=int(np.sum(o[:, 5, 1:].min(1) <= 0))); return r
 def bounds(name):
     p = SETS[name]; n = p['n']; K = range(1, n+1); f = lambda s: float(np.sqrt(np.mean(np.square(s))))

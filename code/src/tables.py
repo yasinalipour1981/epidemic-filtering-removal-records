@@ -16,13 +16,12 @@ def block(rows, p, bound=None):
     get = lambda r, l, q: r[l][q] if r and l in r and q in r[l] else None; best = {(l, q): min([round(get(r, l, q), p) for _, r in rows if get(r, l, q) is not None], default=None) for l in LAWS for q in ('rmse', 'score')}; out = []
     def cell(r, l, q):
         v = get(r, l, q)
-        if v is None: return '--'
         if q == 'cover': return f'{v:.1f}'
         t = f'{v:.{p}f}'; return r'\textbf{'+t+'}' if round(v, p) == best[l, q] else t
     for n, r in rows:
         if r is None: out.append(n)
-        elif n == 'bound': out.append(row(r'\qquad Lower bound of Theorem~\ref{thm:readings}', *[f'{bound[l]:.{p}f}' if l in bound else '--' for l in LAWS], *['--']*6))
-        else: out.append(row(r'\qquad '+n, *[cell(r, l, q) for q in ('rmse', 'cover', 'score') for l in LAWS]))
+        elif n == 'bound': out.append(row(r'\qquad Lower bound of Theorem~\ref{thm:readings}', *[f'{bound[l]:.{p}f}' for l in LAWS], r'\multicolumn{6}{c}{(bound for the error only)}'))
+        else: out.append(row(r'\qquad '+n, *[cell(r, l, 'rmse') for l in LAWS], *([cell(r, l, q) for q in ('cover', 'score') for l in LAWS] if 'cover' in r['smoother'] else [r'\multicolumn{6}{c}{(no intervals)}'])))
     return out
 def known(d, b, p): return block([(ONLY, None), ('bound', {}), (r'Reference method (true $S$ given)', d['reference']), ('Extended Kalman filter', d['readings_ekf']), (BOTH, None), ('Extended Kalman filter, 1 step', d['record_ekf']), ('Extended Kalman filter, 20 steps', d['record_ekf_20']), ('Ensemble filter', d['ensemble']), ('Isotonic regression', d['monotone']), (r'Least squares fit \eqref{eq:ls}', d['terminal']), ('Reduced method', d['reduced'])], p, b)
 R = []
@@ -31,8 +30,8 @@ for q, t in zip(SETN, (r'Set 1, $\rho^2=1$', r'Set 2, $\rho^2=1$', r'Set 2, $\rh
 write('sets', R)
 k, u, w, bd, tm = (J('daily_'+q)['daily'] for q in ('known', 'whole', 'online', 'bound', 'time_ms'))
 def free(d, z): return block([(PART, None), ('Reference method, least squares', d['reference, LS']), ('Reference method, likelihood', d['reference, ML']), (BOTH, None), ('Extended Kalman filter, 1 step', d['record_ekf']), ('Extended Kalman filter, 20 steps', d['record_ekf_20']), ('Ensemble filter', d['ensemble']), ('Reduced method', d['reduced'])], 1)
-u1 = {m: {'smoother': v['smoother']} for m, v in u.items() if isinstance(v, dict) and 'smoother' in v}
-write('daily', [r'\multicolumn{10}{l}{\emph{Parameters known}}\\', *known(k, bd, 1), r'\addlinespace[2pt]', r'\multicolumn{10}{l}{\emph{Parameters estimated again every day from the data up to that day, days 15 to 90}}\\', *free(w, 0), r'\addlinespace[2pt]', r'\multicolumn{10}{l}{\emph{Parameters estimated once from the whole series}}\\', *free(u1, 1)])
+both = {m: dict(forecast=w[m]['forecast'], filter=w[m]['filter'], smoother=u[m]['smoother']) for m in w if isinstance(w[m], dict) and 'filter' in w[m]}        # forecast and filter: estimated again every day; smoother: estimated once from the whole series
+write('daily', [r'\multicolumn{10}{l}{\emph{Parameters known}}\\', *known(k, bd, 1), r'\addlinespace[2pt]', r'\multicolumn{10}{l}{\emph{Parameters estimated: every day from the data up to that day (P and F, days 15 to 90), once from the whole series (S)}}\\', *free(both, 1)])
 write('constants', [row(n, *[f'{100*c[i]:.1f}' for c in (w['constants']['30'][m], u['constants'][m]['median']) for i in range(5)]) for n, m in (('Reference method, least squares', 'LS'), ('Reference method, likelihood', 'ML'), ('Reduced method', 'reduced'))])
 # 4: parts
 a = J('ablation'); N = ('full method', 'without the size of dR and dD', 'without the within-step variance', 'without the explicit backward pass', 'Euler step in place of the exact flow', 'readings only (reference filter)')

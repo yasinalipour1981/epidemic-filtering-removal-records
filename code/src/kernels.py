@@ -365,6 +365,17 @@ def increasing_fit(x):
         for _ in range(int(w[e])): out[i] = v[e]; i += 1
     return out
 
+@njit(cache=True, error_model='numpy')
+def increasing_last(x):
+    """Last value of the increasing fit to x[0], ..., x[i] for every i, in one pass."""
+    n = len(x); v = np.empty(n); w = np.empty(n); j = -1; out = np.empty(n)
+    for i in range(n):
+        j += 1; v[j] = x[i]; w[j] = 1.0
+        while j > 0 and v[j-1] > v[j]:
+            v[j-1] = (v[j-1]*w[j-1]+v[j]*w[j])/(w[j-1]+w[j]); w[j-1] += w[j]; j -= 1
+        out[i] = v[j]
+    return out
+
 # ------------------------------------------------------------------ least squares for the end value: beta and N known
 @njit(cache=True, error_model='numpy')
 def terminal_fit(y, R, D, N, b, dt, out):
@@ -388,3 +399,16 @@ def terminal_fit(y, R, D, N, b, dt, out):
     s = (lo+hi)/2; s = G[j] if f(G[j]) < f(s) else s
     for k in range(n+1): out[k] = c[k]-s/(pi[k]+th[k]*s)
     return s
+
+@njit(cache=True, error_model='numpy', nogil=True)
+def terminal_laws(y, R, D, N, b, rho, dt, M0, P0, o):
+    """The fit of Theorem 3(a) as a filter (rows 0, 1: fitted to the data up to t_k only) and as a smoother (rows 2, 3): estimate and variance of I.  At t_0, the filter is the starting law (M0, P0).
+    The variances come from the linearization of the fit in the end value s: 1/S(t_j) = pi_j/s + theta_j gives d S(t_j)/d s = pi_j/(pi_j + theta_j s)^2.  The interpolation error is left out."""
+    n = len(y)-1; c = N-R-D; w = np.ones(n+1); z = np.empty(n+1); q = 1.0; o[0,0] = M0; o[1,0] = P0
+    for k in range(1, n+1):
+        s = terminal_fit(y[:k+1], R[:k+1], D[:k+1], N, b[:k], dt, z[:k+1]); pi, th, q = 1.0, 0.0, 1.0; w[k] = 1.0
+        for j in range(k-1, -1, -1):
+            e, B = load(b[j], dt, c[j], c[j+1]); pi, th = pi/e, (th+B)/e; w[j] = pi/(pi+th*s)**2
+            if j > 0: q += w[j]**2
+        o[0,k] = c[k]-s; o[1,k] = rho*rho/q
+    for j in range(n+1): o[2,j] = z[j]; o[3,j] = (rho*w[j])**2/q

@@ -34,3 +34,9 @@ for _ in range(50): reduced_beta(y[0], R[0], D[0], 1e5, .1, .01, .08, .01, 100.,
 t2 = time.perf_counter(); o1 = np.zeros((6, n+1)); 
 for _ in range(50): reduced(y[0], R[0], D[0], 1e5, bv/10, .1, .01, .08, .01, 100., 1., 4.6, .5, GX, GW, o1)
 print(f"one pass, n=400: 2-D {1e3*(t2-t)/50:.2f} ms, 1-D {1e3*(time.perf_counter()-t2)/50:.3f} ms")
+# the two fits of Theorem 3 as filters: last values of the fits to the data up to each time, and the standard error of the least squares fit against a finite difference
+y3, R3, D3 = y[0, :91], R[0, :91], D[0, :91]; b3 = bv[:90]/10; z = (y3+R3+D3)[1:]; o3 = np.zeros((4, 91)); f3 = np.zeros(91); terminal_laws(y3, R3, D3, 1e5, b3, 100., 1., 100., 1., o3); s3 = terminal_fit(y3, R3, D3, 1e5, b3, 1., f3); g3 = np.zeros((2, 91)); c3 = 1e5-R3-D3
+for i, e in enumerate((1-1e-5, 1+1e-5)):
+    S3 = s3*e; g3[i, 90] = S3
+    for k in range(89, -1, -1): E3, B3 = load(b3[k], 1., c3[k], c3[k+1]); S3 = E3/(1/S3+B3); g3[i, k] = S3
+w3 = (g3[1]-g3[0])/(2e-5*s3); print('isotonic filter', np.max(np.abs(increasing_last(z)-[increasing_fit(z[:k])[-1] for k in range(1, 91)])), ' least squares smoother', np.max(np.abs(o3[2]-f3)), ' filter', max(abs(o3[0, k]-(lambda u: (terminal_fit(y3[:k+1], R3[:k+1], D3[:k+1], 1e5, b3[:k], 1., u), u[k])[1])(np.zeros(k+1))) for k in range(1, 91)), ' standard error, relative', np.max(np.abs(np.sqrt(o3[3])/(100*np.abs(w3)/np.sqrt(np.sum(w3[1:]**2)))-1)))
