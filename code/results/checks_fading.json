@@ -1,0 +1,12 @@
+{
+"fading": {
+"factor_median": 0.10545405546444118,
+"factor_90": 0.2669344016619413,
+"end_error": 0.09079772728649248,
+"end_error_without_sizes": 30.085685911003015,
+"day60_error_without_sizes": 3.5703091187056453,
+"end_infected": 0.134312698527026,
+"day60_error": 0.6177800297231939,
+"seconds": 0.61
+}
+}

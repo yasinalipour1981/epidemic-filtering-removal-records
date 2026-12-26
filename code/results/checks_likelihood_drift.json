@@ -1,0 +1,15 @@
+{
+"likelihood_drift": {
+"alpha only": {
+"forecast": 147.03058035125662,
+"filter": 72.78241486274148,
+"smoother_whole_series": 63.26010032587585
+},
+"alpha + gamma": {
+"forecast": 144.69926912745706,
+"filter": 71.1516492172981,
+"smoother_whole_series": 58.38816072063997
+},
+"seconds": 3.32
+}
+}

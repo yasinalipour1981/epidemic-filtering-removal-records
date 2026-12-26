@@ -1,0 +1,11 @@
+{
+"past_only": {
+"reference": 0.0,
+"readings_ekf": 0.0,
+"record_ekf": 2.2737367544323206e-13,
+"record_ekf_20": 4.411049303598702e-11,
+"ensemble": 1.6431300764452317e-14,
+"reduced": 8.526512829121202e-14,
+"seconds": 12.35
+}
+}

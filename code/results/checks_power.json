@@ -1,0 +1,17 @@
+{
+"power": {
+"set1": {
+"filter error with m in place of m^2": 1.0386781976070225
+},
+"set2": {
+"filter error with m in place of m^2": 0.6177909358101185
+},
+"set2_low": {
+"filter error with m in place of m^2": 0.2674539963653172
+},
+"daily": {
+"filter error with m in place of m^2": 215.5311591167433
+},
+"seconds": 0.38
+}
+}

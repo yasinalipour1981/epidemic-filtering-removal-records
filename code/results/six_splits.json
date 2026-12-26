@@ -1,0 +1,541 @@
+{
+"all": {
+"Iran": {
+"30": {
+"smallest": "reduced",
+"distance": 0.0,
+"errors": {
+"reference, LS, 14 days": 9.506427320077565,
+"reference, ML, 14 days": 10.166287140499211,
+"reference, LS, 28 days": 13.321551163739077,
+"reference, ML, 28 days": 14.991863948762433,
+"reference, LS, all days": 13.08272437299186,
+"reference, ML, all days": 41.88447608104121,
+"last week": 8.530351946315097,
+"last week, damped": 7.781378516366447,
+"growth, damped": 10.725465845199837,
+"reduced": 7.516972256114624
+}
+},
+"45": {
+"smallest": "reduced",
+"distance": 0.0,
+"errors": {
+"reference, LS, 14 days": 9.479642368397377,
+"reference, ML, 14 days": 10.190487120778,
+"reference, LS, 28 days": 11.961614824801044,
+"reference, ML, 28 days": 12.730669826234193,
+"reference, LS, all days": 11.185366341136055,
+"reference, ML, all days": 26.69493028885231,
+"last week": 8.326108741402196,
+"last week, damped": 7.669845537941647,
+"growth, damped": 8.75346047754822,
+"reduced": 7.371930346302396
+}
+},
+"60": {
+"smallest": "reduced",
+"distance": 0.0,
+"errors": {
+"reference, LS, 14 days": 7.943142849051835,
+"reference, ML, 14 days": 8.557447207080207,
+"reference, LS, 28 days": 10.33845100200046,
+"reference, ML, 28 days": 11.298763081875402,
+"reference, LS, all days": 10.972137699450602,
+"reference, ML, all days": 23.877963005387237,
+"last week": 7.309446071636952,
+"last week, damped": 6.905406690644467,
+"growth, damped": 8.457524709201614,
+"reduced": 6.672365810886935
+}
+},
+"75": {
+"smallest": "reduced",
+"distance": 0.0,
+"errors": {
+"reference, LS, 14 days": 7.623681283530358,
+"reference, ML, 14 days": 8.278430586786403,
+"reference, LS, 28 days": 9.67290438150313,
+"reference, ML, 28 days": 10.6941783217599,
+"reference, LS, all days": 10.846539652463555,
+"reference, ML, all days": 23.344402605235967,
+"last week": 7.09789866636608,
+"last week, damped": 6.861166191910968,
+"growth, damped": 8.280038987210979,
+"reduced": 6.606012600524956
+}
+},
+"90": {
+"smallest": "reduced",
+"distance": 0.0,
+"errors": {
+"reference, LS, 14 days": 7.533608659812109,
+"reference, ML, 14 days": 8.316009181046075,
+"reference, LS, 28 days": 9.607652077350163,
+"reference, ML, 28 days": 10.707145450047786,
+"reference, LS, all days": 10.962731852253196,
+"reference, ML, all days": 22.547641312551356,
+"last week": 6.607714942545797,
+"last week, damped": 6.610428426343446,
+"growth, damped": 7.037101833329978,
+"reduced": 6.181228773365011
+}
+},
+"14 days": {
+"error": 28.687011263078567,
+"starting day with the largest error": "2020-04-02",
+"share of the squares": 7.8880710533358975,
+"error without this day": 27.573532791532728
+}
+},
+"Russia": {
+"30": {
+"smallest": "last week, damped",
+"distance": 4.127151036257537,
+"errors": {
+"reference, LS, 14 days": 6.485254635093071,
+"reference, ML, 14 days": 7.353763548075583,
+"reference, LS, 28 days": 8.467250285715725,
+"reference, ML, 28 days": 14.63359792420288,
+"reference, LS, all days": 10.554627189668171,
+"reference, ML, all days": 57.29955477475948,
+"last week": 5.199891649343633,
+"last week, damped": 3.754681836479761,
+"growth, damped": 5.371045665491052,
+"reduced": 3.909643226802209
+}
+},
+"45": {
+"smallest": "last week, damped",
+"distance": 6.108715202901194,
+"errors": {
+"reference, LS, 14 days": 4.97128349568543,
+"reference, ML, 14 days": 5.4093608352511895,
+"reference, LS, 28 days": 6.978125321014502,
+"reference, ML, 28 days": 9.60169456699704,
+"reference, LS, all days": 9.49448400298974,
+"reference, ML, all days": 53.362126724689084,
+"last week": 3.5978283278768646,
+"last week, damped": 3.3932404735612156,
+"growth, damped": 4.551426298332191,
+"reduced": 3.600523870240646
+}
+},
+"60": {
+"smallest": "last week",
+"distance": 29.311033738939727,
+"errors": {
+"reference, LS, 14 days": 3.346146610940993,
+"reference, ML, 14 days": 3.3239539360441857,
+"reference, LS, 28 days": 4.739450428512093,
+"reference, ML, 28 days": 5.017390234608689,
+"reference, LS, all days": 7.914478349980667,
+"reference, ML, all days": 46.4203105265454,
+"last week": 2.7157184285144296,
+"last week, damped": 3.2058913302531926,
+"growth, damped": 4.426697129848859,
+"reduced": 3.511723573350898
+}
+},
+"75": {
+"smallest": "last week",
+"distance": 29.997773548732475,
+"errors": {
+"reference, LS, 14 days": 3.4261881109805694,
+"reference, ML, 14 days": 3.4039187837502234,
+"reference, LS, 28 days": 4.618666493763174,
+"reference, ML, 28 days": 4.668955517782827,
+"reference, LS, all days": 7.663231132355645,
+"reference, ML, all days": 41.633553034083775,
+"last week": 2.7621299308077116,
+"last week, damped": 3.2775499824801817,
+"growth, damped": 4.398330710628015,
+"reduced": 3.59070741257317
+}
+},
+"90": {
+"smallest": "last week",
+"distance": 34.49699727296196,
+"errors": {
+"reference, LS, 14 days": 3.3448697612226095,
+"reference, ML, 14 days": 3.35118344176646,
+"reference, LS, 28 days": 4.581940679147937,
+"reference, ML, 28 days": 4.6627774639033825,
+"reference, LS, all days": 7.2201648862869,
+"reference, ML, all days": 36.88674292964868,
+"last week": 2.652768255727074,
+"last week, damped": 3.2500666618596865,
+"growth, damped": 4.211878177915167,
+"reduced": 3.5678936485632433
+}
+},
+"14 days": {
+"error": 14.12183199586648,
+"starting day with the largest error": "2020-04-01",
+"share of the squares": 5.312624955625101,
+"error without this day": 13.763387692760054
+}
+},
+"Italy": {
+"30": {
+"smallest": "growth, damped",
+"distance": 18.69896153355457,
+"errors": {
+"reference, LS, 14 days": 9.68519428253756,
+"reference, ML, 14 days": 10.081251303179235,
+"reference, LS, 28 days": 13.343913365801075,
+"reference, ML, 28 days": 16.07166344339609,
+"reference, LS, all days": 20.377580809446762,
+"reference, ML, all days": 57.20374237794037,
+"last week": 7.8478995411280925,
+"last week, damped": 8.951979306999402,
+"growth, damped": 7.514570856028346,
+"reduced": 8.919717569808789
+}
+},
+"45": {
+"smallest": "growth, damped",
+"distance": 18.97224224556244,
+"errors": {
+"reference, LS, 14 days": 9.594489441757606,
+"reference, ML, 14 days": 10.202068484084023,
+"reference, LS, 28 days": 12.944256752037713,
+"reference, ML, 28 days": 14.898989907777215,
+"reference, LS, all days": 20.33529683000581,
+"reference, ML, all days": 50.77366091512001,
+"last week": 7.864169385629416,
+"last week, damped": 9.126775785136324,
+"growth, damped": 7.659758957714488,
+"reduced": 9.11298698259825
+}
+},
+"60": {
+"smallest": "growth, damped",
+"distance": 17.708887101437497,
+"errors": {
+"reference, LS, 14 days": 9.478849940260325,
+"reference, ML, 14 days": 10.276579413693995,
+"reference, LS, 28 days": 12.607727384622299,
+"reference, ML, 28 days": 14.875728167112312,
+"reference, LS, all days": 20.039776407957238,
+"reference, ML, all days": 44.20116122108903,
+"last week": 7.815228732355926,
+"last week, damped": 9.06793530174846,
+"growth, damped": 7.610806805086789,
+"reduced": 8.958595989708131
+}
+},
+"75": {
+"smallest": "growth, damped",
+"distance": 15.323484020788491,
+"errors": {
+"reference, LS, 14 days": 9.592513958431455,
+"reference, ML, 14 days": 10.491010215481177,
+"reference, LS, 28 days": 12.484747362563995,
+"reference, ML, 28 days": 15.069727842807087,
+"reference, LS, all days": 19.505983314602908,
+"reference, ML, all days": 37.468966078947474,
+"last week": 7.989918143943041,
+"last week, damped": 9.095328582675885,
+"growth, damped": 7.573786849188383,
+"reduced": 8.734354866792344
+}
+},
+"90": {
+"smallest": "growth, damped",
+"distance": 20.23301112829101,
+"errors": {
+"reference, LS, 14 days": 9.779573030757152,
+"reference, ML, 14 days": 10.718749237126092,
+"reference, LS, 28 days": 12.64549993311816,
+"reference, ML, 28 days": 15.417573697683661,
+"reference, LS, all days": 18.806420728055677,
+"reference, ML, all days": 31.181535666444717,
+"last week": 8.012162975191938,
+"last week, damped": 8.982040108321518,
+"growth, damped": 7.144819784300652,
+"reduced": 8.59043196635454
+}
+},
+"14 days": {
+"error": 22.01986590538795,
+"starting day with the largest error": "2020-10-08",
+"share of the squares": 1.5988043384898465,
+"error without this day": 21.875417812583354
+},
+"after 20 April 2020": {
+"days": 295,
+"ratio": 0.9486813395032224,
+"limits": [
+0.6797554025262476,
+1.2167814610130074
+]
+}
+},
+"US": {
+"30": {
+"smallest": "reduced",
+"distance": 0.0,
+"errors": {
+"reference, LS, 14 days": 3.662480764773954,
+"reference, ML, 14 days": 3.49987870917129,
+"reference, LS, 28 days": 5.3989761633143365,
+"reference, ML, 28 days": 11.827283324813152,
+"reference, LS, all days": 6.371240807212376,
+"reference, ML, all days": 80.75225486975178,
+"last week": 3.0745490368908888,
+"last week, damped": 3.1836447378101704,
+"growth, damped": 3.9495909097488924,
+"reduced": 3.012224286278779
+}
+},
+"45": {
+"smallest": "last week",
+"distance": 15.894969968241067,
+"errors": {
+"reference, LS, 14 days": 2.7169777224147498,
+"reference, ML, 14 days": 2.6255486244063007,
+"reference, LS, 28 days": 3.6289618033604523,
+"reference, ML, 28 days": 3.9017560229024744,
+"reference, LS, all days": 4.900207407853474,
+"reference, ML, all days": 67.38508866655921,
+"last week": 2.5786310878745415,
+"last week, damped": 3.1977715454239317,
+"growth, damped": 3.7909541644264424,
+"reduced": 2.9885037248839277
+}
+},
+"60": {
+"smallest": "last week",
+"distance": 20.589770717575572,
+"errors": {
+"reference, LS, 14 days": 2.5479062626733326,
+"reference, ML, 14 days": 2.559638706647451,
+"reference, LS, 28 days": 3.0890715191507025,
+"reference, ML, 28 days": 3.2204353103352306,
+"reference, LS, all days": 4.083518435722879,
+"reference, ML, all days": 57.89354639249186,
+"last week": 2.51101915712258,
+"last week, damped": 3.267834032304879,
+"growth, damped": 3.729888461421523,
+"reduced": 3.028032244248518
+}
+},
+"75": {
+"smallest": "last week",
+"distance": 25.24098663304475,
+"errors": {
+"reference, LS, 14 days": 2.4865072201461778,
+"reference, ML, 14 days": 2.5393089700401723,
+"reference, LS, 28 days": 2.9065120325801064,
+"reference, ML, 28 days": 3.093903899315369,
+"reference, LS, all days": 3.4384276208596187,
+"reference, ML, all days": 50.43306366480913,
+"last week": 2.467363680475891,
+"last week, damped": 3.3275713282138906,
+"growth, damped": 3.5100087428893376,
+"reduced": 3.0901506172534114
+}
+},
+"90": {
+"smallest": "reference, LS, 14 days",
+"distance": 18.853612248694375,
+"errors": {
+"reference, LS, 14 days": 2.525716301640081,
+"reference, ML, 14 days": 2.5486963360075903,
+"reference, LS, 28 days": 2.9806719794065004,
+"reference, ML, 28 days": 3.1548218596391924,
+"reference, LS, all days": 3.4754943591544762,
+"reference, ML, all days": 45.69726805979057,
+"last week": 2.527734679283402,
+"last week, damped": 3.319610404276976,
+"growth, damped": 3.5773658545291513,
+"reduced": 3.0019050596533656
+}
+},
+"14 days": {
+"error": 10.42419942147747,
+"starting day with the largest error": "2020-03-19",
+"share of the squares": 11.35452867723606,
+"error without this day": 9.833788880671499
+}
+},
+"Germany": {
+"30": {
+"smallest": "last week",
+"distance": 3.5335240358057574,
+"errors": {
+"reference, LS, 14 days": 14.876561429651622,
+"reference, ML, 14 days": 15.246272682548803,
+"reference, LS, 28 days": 18.06314925855968,
+"reference, ML, 28 days": 22.030574592550327,
+"reference, LS, all days": 23.454949081870176,
+"reference, ML, all days": 73.30673445284643,
+"last week": 13.197209465851753,
+"last week, damped": 13.207342993988672,
+"growth, damped": 20.99743884709208,
+"reduced": 13.663536034383256
+}
+},
+"45": {
+"smallest": "last week, damped",
+"distance": 3.3626775957663835,
+"errors": {
+"reference, LS, 14 days": 14.660604538929977,
+"reference, ML, 14 days": 15.140217005310136,
+"reference, LS, 28 days": 16.030910419978824,
+"reference, ML, 28 days": 17.325826963000576,
+"reference, LS, all days": 21.665676468453565,
+"reference, ML, all days": 54.28007904451702,
+"last week": 13.327727872174233,
+"last week, damped": 12.952440306325027,
+"growth, damped": 21.200014082044813,
+"reduced": 13.387989114610832
+}
+},
+"60": {
+"smallest": "last week, damped",
+"distance": 3.533791705973477,
+"errors": {
+"reference, LS, 14 days": 14.627849601745982,
+"reference, ML, 14 days": 15.175205093568813,
+"reference, LS, 28 days": 15.405822459065662,
+"reference, ML, 28 days": 17.138630720655556,
+"reference, LS, all days": 19.510512823472514,
+"reference, ML, all days": 38.31646188019053,
+"last week": 13.129037069261445,
+"last week, damped": 12.459757733748912,
+"growth, damped": 20.473835825200094,
+"reduced": 12.90005961912852
+}
+},
+"75": {
+"smallest": "last week, damped",
+"distance": 3.9956901457919747,
+"errors": {
+"reference, LS, 14 days": 14.907298173934008,
+"reference, ML, 14 days": 15.470183192144429,
+"reference, LS, 28 days": 15.678036288230796,
+"reference, ML, 28 days": 17.466175671792023,
+"reference, LS, all days": 18.836397860826718,
+"reference, ML, all days": 30.03230733427731,
+"last week": 13.434962984432461,
+"last week, damped": 12.664374859750135,
+"growth, damped": 20.903866123308422,
+"reduced": 13.170404038047328
+}
+},
+"90": {
+"smallest": "last week, damped",
+"distance": 4.040343800877144,
+"errors": {
+"reference, LS, 14 days": 15.153448697945644,
+"reference, ML, 14 days": 15.684737418201527,
+"reference, LS, 28 days": 15.760689977770134,
+"reference, ML, 28 days": 17.647139754183108,
+"reference, LS, all days": 18.92612432088731,
+"reference, ML, all days": 26.028962522466827,
+"last week": 13.679231920591924,
+"last week, damped": 12.937872652136399,
+"growth, damped": 21.091089087122615,
+"reduced": 13.46060718780237
+}
+},
+"14 days": {
+"error": 32.91073088782767,
+"starting day with the largest error": "2020-04-06",
+"share of the squares": 4.544499431111844,
+"error without this day": 32.20275678417073
+}
+},
+"Brazil": {
+"30": {
+"smallest": "reference, LS, all days",
+"distance": 15.196435863451363,
+"errors": {
+"reference, LS, 14 days": 25.098554369572796,
+"reference, ML, 14 days": 23.806065697353382,
+"reference, LS, 28 days": 21.769746368590535,
+"reference, ML, 28 days": 20.022902428814376,
+"reference, LS, all days": 18.398789097419147,
+"reference, ML, all days": 45.642785610048804,
+"last week": 25.549651855845656,
+"last week, damped": 21.342153480925422,
+"growth, damped": 33.36740621758279,
+"reduced": 21.19474928226013
+}
+},
+"45": {
+"smallest": "reference, LS, all days",
+"distance": 14.90967800527927,
+"errors": {
+"reference, LS, 14 days": 25.463274883769678,
+"reference, ML, 14 days": 24.17639741850246,
+"reference, LS, 28 days": 22.22448098191888,
+"reference, ML, 28 days": 20.48842416504529,
+"reference, LS, all days": 18.738728623065565,
+"reference, ML, all days": 45.826636031743924,
+"last week": 25.8415783106262,
+"last week, damped": 21.821860404430414,
+"growth, damped": 32.366486770012045,
+"reduced": 21.53261272304774
+}
+},
+"60": {
+"smallest": "reference, LS, all days",
+"distance": 14.036874948042266,
+"errors": {
+"reference, LS, 14 days": 26.14712290845408,
+"reference, ML, 14 days": 24.84869098595983,
+"reference, LS, 28 days": 22.792746389802947,
+"reference, ML, 28 days": 20.96134133040178,
+"reference, LS, all days": 19.209762346814294,
+"reference, ML, all days": 46.08344402211807,
+"last week": 26.53520007487581,
+"last week, damped": 22.29670389911226,
+"growth, damped": 33.08548049504875,
+"reduced": 21.906212665252724
+}
+},
+"75": {
+"smallest": "reference, LS, all days",
+"distance": 20.607222140214375,
+"errors": {
+"reference, LS, 14 days": 25.973813992562523,
+"reference, ML, 14 days": 24.732695307865303,
+"reference, LS, 28 days": 22.271564607249505,
+"reference, ML, 28 days": 20.30358028785378,
+"reference, LS, all days": 18.30013411589698,
+"reference, ML, all days": 44.09487593364773,
+"last week": 26.385279185171324,
+"last week, damped": 22.428262185189155,
+"growth, damped": 33.14066356050922,
+"reduced": 22.07128340511703
+}
+},
+"90": {
+"smallest": "reference, LS, all days",
+"distance": 20.029796451082206,
+"errors": {
+"reference, LS, 14 days": 26.69340371980934,
+"reference, ML, 14 days": 25.436409809520327,
+"reference, LS, 28 days": 22.939447552808108,
+"reference, ML, 28 days": 20.914810262443815,
+"reference, LS, all days": 18.836763118507292,
+"reference, ML, all days": 43.95974758278528,
+"last week": 26.97054070157472,
+"last week, damped": 22.8792846201291,
+"growth, damped": 33.42087602629118,
+"reduced": 22.609728429116828
+}
+},
+"14 days": {
+"error": 34.2568346468518,
+"starting day with the largest error": "2020-10-26",
+"share of the squares": 7.519249180797831,
+"error without this day": 32.99533579227891
+}
+},
+"seconds": 0.09
+}
+}

@@ -1,0 +1,15 @@
+{
+"variance_term_estimated": {
+"least squares": {
+"forecast": 0.07420167015412815,
+"filter": 0.4228494605667876,
+"smoother": 0.39749655476282175
+},
+"likelihood": {
+"forecast": 1.5459698893182772,
+"filter": 4.544802368850576,
+"smoother": 4.5041358689335675
+},
+"seconds": 0.63
+}
+}

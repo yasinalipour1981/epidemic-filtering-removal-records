@@ -1,0 +1,29 @@
+{
+"known_late": {
+"reference": {
+"forecast": 129.25389401212703,
+"filter": 64.11647126118432
+},
+"readings_ekf": {
+"forecast": 129.17493855256916,
+"filter": 63.86079226430187
+},
+"record_ekf": {
+"forecast": 124.64152139461699,
+"filter": 59.082238661487736
+},
+"record_ekf_20": {
+"forecast": 115.77745876684612,
+"filter": 29.284612644373514
+},
+"ensemble": {
+"forecast": 116.63302432417109,
+"filter": 32.59588793341843
+},
+"reduced": {
+"forecast": 115.74942437809753,
+"filter": 28.639300824070446
+},
+"seconds": 49.04
+}
+}

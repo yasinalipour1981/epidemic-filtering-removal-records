@@ -1,0 +1,30 @@
+{
+"daily_75": {
+"bound_filter": 51.335652112853154,
+"bound_smoother": 41.35294952697073
+},
+"daily_150": {
+"bound_filter": 45.32445045521753,
+"bound_smoother": 35.762063497766846
+},
+"daily_300": {
+"bound_filter": 39.480457080423,
+"bound_smoother": 30.530399423103912
+},
+"daily_600": {
+"bound_filter": 34.02366838570873,
+"bound_smoother": 25.76907721884161
+},
+"daily_1200": {
+"bound_filter": 29.250613788126223,
+"bound_smoother": 21.736058858814516
+},
+"daily_2400": {
+"bound_filter": 24.98023578597314,
+"bound_smoother": 18.307228610251485
+},
+"daily_4800": {
+"bound_filter": 21.24305380432088,
+"bound_smoother": 15.40871548804708
+}
+}

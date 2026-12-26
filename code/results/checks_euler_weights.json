@@ -1,0 +1,20 @@
+{
+"euler_weights": {
+"set1": {
+"reduced": 0.13272807037316314,
+"reduced, no weights": 0.14848036040265458,
+"record_ekf": 0.14509155441400365
+},
+"set2": {
+"reduced": 0.10970410395052205,
+"reduced, no weights": 0.16299691925634457,
+"record_ekf": 0.14197212070383647
+},
+"set2_low": {
+"reduced": 0.04275043022065373,
+"reduced, no weights": 0.045732113595234894,
+"record_ekf": 0.04474807383566389
+},
+"seconds": 2.47
+}
+}

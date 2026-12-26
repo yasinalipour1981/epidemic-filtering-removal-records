@@ -1,0 +1,101 @@
+{
+"all": {
+"Iran": {
+"starting_values_left": 1876,
+"largest_log_difference_of_two_runs": 0.05838060379028319,
+"program": {
+"all_days": 8.665874285850723,
+"first_42": 25.078032303174446
+},
+"exact": {
+"all_days": 2.1405920308533477,
+"first_42": 5.586329200913865
+},
+"again": {
+"all_days": 2.0902643665830145,
+"first_42": 5.4223838077916575
+}
+},
+"Russia": {
+"starting_values_left": 33550,
+"largest_log_difference_of_two_runs": 0.0018510818481445514,
+"program": {
+"all_days": 1.7523257678192614,
+"first_42": 4.911588468970394
+},
+"exact": {
+"all_days": 1.454560771156329,
+"first_42": 4.057311564561104
+},
+"again": {
+"all_days": 1.4530138945683244,
+"first_42": 4.052861800181656
+}
+},
+"Italy": {
+"starting_values_left": 72439,
+"largest_log_difference_of_two_runs": 0.0014934539794921075,
+"program": {
+"all_days": 2.8972579053200564,
+"first_42": 8.006134588529665
+},
+"exact": {
+"all_days": 1.77246828739413,
+"first_42": 4.367735028270321
+},
+"again": {
+"all_days": 1.774688186006614,
+"first_42": 4.375454663791618
+}
+},
+"US": {
+"starting_values_left": 35543,
+"largest_log_difference_of_two_runs": 0.002430438995361344,
+"program": {
+"all_days": 3.165953950077618,
+"first_42": 8.08826651834218
+},
+"exact": {
+"all_days": 2.9313261020150625,
+"first_42": 7.482309964751173
+},
+"again": {
+"all_days": 2.9271532613921356,
+"first_42": 7.471528084405475
+}
+},
+"Germany": {
+"starting_values_left": 69490,
+"largest_log_difference_of_two_runs": 0.0008287429809568535,
+"program": {
+"all_days": 4.565880321740392,
+"first_42": 8.781683468587582
+},
+"exact": {
+"all_days": 4.467381768060488,
+"first_42": 8.34504141795625
+},
+"again": {
+"all_days": 4.467350227969675,
+"first_42": 8.344899507274967
+}
+},
+"Brazil": {
+"starting_values_left": 112,
+"largest_log_difference_of_two_runs": 0.06139516830444329,
+"program": {
+"all_days": 10.935251982945383,
+"first_42": 29.566590074736848
+},
+"exact": {
+"all_days": 4.991711171328789,
+"first_42": 10.276840599155857
+},
+"again": {
+"all_days": 4.987955163119319,
+"first_42": 10.262023225697119
+}
+},
+"seconds": 146.39
+}
+}

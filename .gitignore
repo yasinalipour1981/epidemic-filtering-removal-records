@@ -1,0 +1,6 @@
+__pycache__/
+*.tmp
+paper/
+code/results/*.png
+code/results/log_*.txt
+code/new/

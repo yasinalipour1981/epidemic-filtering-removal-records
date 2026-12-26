@@ -1,0 +1,33 @@
+{
+"hidden_counts_nodes": {
+"2": {
+"interpolation": 1.9183800125660673,
+"interpolation, after the first gap": 1.9076016084312735,
+"record": 1.5858050548260352,
+"record, after the first gap": 1.6152938340961258,
+"reduced": 1.650335999737997,
+"reduced, after the first gap": 1.6611358528298865
+},
+"3": {
+"interpolation": 2.263236441102084,
+"interpolation, after the first gap": 2.2916207750631075,
+"record": 1.9344067057592063,
+"record, after the first gap": 1.9513861784641036,
+"reduced": 2.3171616190958884,
+"reduced, after the first gap": 2.0685073355991195
+},
+"7": {
+"interpolation": 3.171271492913973,
+"interpolation, after the first gap": 2.2022556404528433,
+"record": 2.8310685210446493,
+"record, after the first gap": 2.2504207446810485,
+"reduced": 5.228462794543995,
+"reduced, after the first gap": 2.4166572780330253
+},
+"irregular part per day, percent of I": {
+"removals": 0.9741910082506103,
+"new cases": 2.646552387997278
+},
+"seconds": 1.98
+}
+}
